@@ -1,0 +1,723 @@
+{
+  "manifest": 1,
+  "id": "prices",
+  "package": "kiosko-plugin-prices",
+  "name": {
+    "en": "Prices",
+    "es": "Precios",
+    "de": "Preise",
+    "zh-Hans": "价格",
+    "zh-Hant": "價格"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "A watch on products in online shops: paste a product’s link and see its price, how it moved, its lowest in 30 and 90 days and a chart of its history, and be told when it reaches your target, drops sharply or is back in stock. Read a few times a day from the price the shop publishes in its page’s structured data (schema.org); a shop that blocks programs is said to, never got round.",
+    "es": "Vigila productos de tiendas online: pega el enlace de un producto y verás su precio, cómo se ha movido, su mínimo de 30 y 90 días y una gráfica de su historial, con avisos cuando llegue a tu precio objetivo, baje mucho o vuelva a haber existencias. Se lee unas pocas veces al día del precio que la tienda publica en los datos estructurados de su página (schema.org); si una tienda bloquea los programas, se dice, nunca se esquiva.",
+    "de": "Behält Produkte in Onlineshops im Blick: Füge den Link eines Produkts ein und sieh seinen Preis, wie er sich bewegt hat, das Tief der letzten 30 und 90 Tage und ein Diagramm seines Verlaufs; du wirst benachrichtigt, wenn er dein Ziel erreicht, stark fällt oder das Produkt wieder vorrätig ist. Ein paar Mal am Tag aus dem Preis gelesen, den der Shop in den strukturierten Daten seiner Seite veröffentlicht (schema.org); ein Shop, der Programme blockiert, wird als solcher genannt, nie umgangen.",
+    "zh-Hans": "关注网店商品的价格：粘贴商品链接，即可看到价格、涨跌、30 天和 90 天最低价以及价格历史图表；价格达到目标、大幅下降或恢复有货时提醒你。每天从商店在页面结构化数据（schema.org）中公布的价格读取几次；如果商店阻止程序读取，会如实说明，绝不绕过。",
+    "zh-Hant": "關注網店商品的價格：貼上商品連結，即可看到價格、漲跌、30 天和 90 天最低價以及價格歷史圖表；價格達到目標、大幅下降或恢復有貨時提醒你。每天從商店在頁面結構化資料（schema.org）中公布的價格讀取幾次；如果商店阻擋程式讀取，會如實說明，絕不繞過。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-prices#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-prices",
+  "icon": "tag",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "info"
+  ],
+  "tags": [
+    "prices",
+    "shopping",
+    "price-tracker",
+    "deals",
+    "history",
+    "list"
+  ],
+  "permissions": {
+    "network": [
+      "user"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "prices/products: products[].url",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "prices/product",
+      "name": {
+        "en": "Price",
+        "es": "Precio",
+        "de": "Preis",
+        "zh-Hans": "价格",
+        "zh-Hant": "價格"
+      },
+      "description": {
+        "en": "One product, big: its price, how it last moved, the chart of its history with your target, its lowest in 30 and 90 days and whether it is in stock. Framed, and keeping the tile, when it reaches your target. A tap shows the next product.",
+        "es": "Un producto, en grande: su precio, cómo se ha movido, la gráfica de su historial con tu objetivo, su mínimo de 30 y 90 días y si hay existencias. Enmarcado, y quedándose la tesela, cuando llega a tu objetivo. Un toque muestra el siguiente producto.",
+        "de": "Ein Produkt, groß: sein Preis, wie er sich zuletzt bewegt hat, das Diagramm seines Verlaufs mit deinem Ziel, das Tief der letzten 30 und 90 Tage und ob es vorrätig ist. Umrahmt, und es behält die Kachel, wenn es dein Ziel erreicht. Ein Tippen zeigt das nächste Produkt.",
+        "zh-Hans": "大字显示一件商品：价格、最近的涨跌、带目标价的历史图表、30 天和 90 天最低价以及是否有货。达到目标价时加框并占用方块。轻点显示下一件商品。",
+        "zh-Hant": "大字顯示一件商品：價格、最近的漲跌、帶目標價的歷史圖表、30 天和 90 天最低價以及是否有貨。達到目標價時加框並占用方塊。輕點顯示下一件商品。"
+      },
+      "icon": "tag",
+      "category": "info",
+      "tags": [
+        "prices",
+        "shopping",
+        "price-tracker",
+        "deals",
+        "history"
+      ],
+      "size": {
+        "min": {
+          "w": 180,
+          "h": 90
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "prices/products"
+      ],
+      "options": {
+        "default": {
+          "product": "",
+          "days": 90,
+          "showChart": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "product": {
+            "title": "Product",
+            "description": "One of your products (Settings → Data sources → Prices). Empty: the first. On a touch screen, a tap shows the next.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Product",
+                "es": "Producto",
+                "de": "Produkt",
+                "zh-Hans": "商品",
+                "zh-Hant": "商品"
+              },
+              "help": {
+                "en": "One of your products (Settings → Data sources → Prices). Empty: the first. On a touch screen, a tap shows the next.",
+                "es": "Uno de tus productos (Ajustes → Fuentes de datos → Precios). Vacío: el primero. En una pantalla táctil, un toque muestra el siguiente.",
+                "de": "Eines deiner Produkte (Einstellungen → Datenquellen → Preise). Leer: das erste. Auf einem Touchscreen zeigt ein Tippen das nächste.",
+                "zh-Hans": "你的商品之一（设置 → 数据源 → 价格）。留空：第一个。在触摸屏上，轻点显示下一个。",
+                "zh-Hant": "你的商品之一（設定 → 資料來源 → 價格）。留空：第一個。在觸控螢幕上，輕點顯示下一個。"
+              },
+              "choices": {
+                "source": "prices/products",
+                "list": "products"
+              }
+            },
+            "type": "string"
+          },
+          "days": {
+            "title": "Days in the chart",
+            "default": 90,
+            "x-ui": {
+              "label": {
+                "en": "Days in the chart",
+                "es": "Días en la gráfica",
+                "de": "Tage im Diagramm",
+                "zh-Hans": "图表天数",
+                "zh-Hant": "圖表天數"
+              }
+            },
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 90
+          },
+          "showChart": {
+            "title": "The price history chart",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "The price history chart",
+                "es": "La gráfica del historial de precios",
+                "de": "Das Preisverlaufsdiagramm",
+                "zh-Hans": "价格历史图表",
+                "zh-Hant": "價格歷史圖表"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/product.png",
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "prices/list",
+      "name": {
+        "en": "Prices",
+        "es": "Precios",
+        "de": "Preise",
+        "zh-Hans": "价格列表",
+        "zh-Hant": "價格清單"
+      },
+      "description": {
+        "en": "All your products, a row each: name, price and its last move, and with two lines the shop and how far it is from your target. The ones closest to their target first, or the biggest drops; one at its target gets a mark and keeps the tile.",
+        "es": "Todos tus productos, uno por fila: nombre, precio y su último movimiento, y con dos líneas la tienda y cuánto le falta para tu objetivo. Primero los más cerca de su objetivo, o las mayores rebajas; uno que llega a su objetivo lleva una marca y se queda la tesela.",
+        "de": "Alle deine Produkte, je eine Zeile: Name, Preis und seine letzte Bewegung, mit zwei Zeilen auch der Shop und wie weit es vom Ziel entfernt ist. Die nächsten am Ziel zuerst, oder die größten Senkungen; eines am Ziel bekommt eine Markierung und behält die Kachel.",
+        "zh-Hans": "你所有的商品，每行一件：名称、价格和最近的涨跌；两行时还有商店和距目标价还差多少。最接近目标价的在前，或降幅最大的在前；达到目标价的会有标记并占用方块。",
+        "zh-Hant": "你所有的商品，每行一件：名稱、價格和最近的漲跌；兩行時還有商店和距目標價還差多少。最接近目標價的在前，或降幅最大的在前；達到目標價的會有標記並占用方塊。"
+      },
+      "icon": "tags",
+      "category": "info",
+      "tags": [
+        "prices",
+        "shopping",
+        "price-tracker",
+        "deals",
+        "list"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 90
+        },
+        "preferred": {
+          "w": 480,
+          "h": 300
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "prices/products"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto",
+          "products": [],
+          "sort": "target"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          },
+          "products": {
+            "title": "Products",
+            "description": "Which of your products (by name or shop); empty: all of them.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Products",
+                "es": "Productos",
+                "de": "Produkte",
+                "zh-Hans": "商品",
+                "zh-Hant": "商品"
+              },
+              "help": {
+                "en": "Which of your products (by name or shop); empty: all of them.",
+                "es": "Cuáles de tus productos (por nombre o tienda); vacío: todos.",
+                "de": "Welche deiner Produkte (nach Name oder Shop); leer: alle.",
+                "zh-Hans": "显示哪些商品（按名称或商店）；留空：全部。",
+                "zh-Hant": "顯示哪些商品（依名稱或商店）；留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "prices/products",
+                "list": "products"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "prices/products",
+                  "list": "products"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "sort": {
+            "title": "Order",
+            "default": "target",
+            "x-ui": {
+              "label": {
+                "en": "Order",
+                "es": "Orden",
+                "de": "Reihenfolge",
+                "zh-Hans": "排序",
+                "zh-Hant": "排序"
+              },
+              "labels": {
+                "target": {
+                  "en": "Closest to its target first",
+                  "es": "Los más cerca de su objetivo primero",
+                  "de": "Am nächsten am Ziel zuerst",
+                  "zh-Hans": "最接近目标价的在前",
+                  "zh-Hant": "最接近目標價的在前"
+                },
+                "drop": {
+                  "en": "Biggest drop first",
+                  "es": "Las mayores rebajas primero",
+                  "de": "Größte Senkung zuerst",
+                  "zh-Hans": "降幅最大的在前",
+                  "zh-Hant": "降幅最大的在前"
+                },
+                "list": {
+                  "en": "As in your list",
+                  "es": "Como en tu lista",
+                  "de": "Wie in deiner Liste",
+                  "zh-Hans": "按列表顺序",
+                  "zh-Hant": "依清單順序"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "target",
+              "drop",
+              "list"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/list.png",
+      "animated": false,
+      "urgent": true
+    }
+  ],
+  "sources": [
+    {
+      "type": "prices/products",
+      "name": {
+        "en": "Prices",
+        "es": "Precios",
+        "de": "Preise",
+        "zh-Hans": "价格",
+        "zh-Hant": "價格"
+      },
+      "description": {
+        "en": "Your list of products in online shops: each one’s price, read from its page a few times a day, kept as a history on this machine.",
+        "es": "Tu lista de productos de tiendas online: el precio de cada uno, leído de su página unas pocas veces al día y guardado como historial en este equipo.",
+        "de": "Deine Liste von Produkten aus Onlineshops: der Preis jedes einzelnen, ein paar Mal am Tag von seiner Seite gelesen und als Verlauf auf diesem Rechner gespeichert.",
+        "zh-Hans": "你在网店关注的商品列表：每天从商品页面读取几次价格，并在本机保存历史记录。",
+        "zh-Hant": "你在網店關注的商品清單：每天從商品頁面讀取幾次價格，並在本機保存歷史紀錄。"
+      },
+      "polled": true,
+      "intervalMs": 600000,
+      "options": {
+        "default": {
+          "products": [],
+          "checkEveryMs": 21600000,
+          "notifyTarget": true,
+          "notifyDrop": 10,
+          "notifyRestock": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "products": {
+            "title": "Your products",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Your products",
+                "es": "Tus productos",
+                "de": "Deine Produkte",
+                "zh-Hans": "你的商品",
+                "zh-Hant": "你的商品"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": {
+                "url": "",
+                "name": "",
+                "target": 0,
+                "currency": "auto",
+                "variant": ""
+              },
+              "x-ui": {},
+              "type": "object",
+              "properties": {
+                "url": {
+                  "title": "Product page",
+                  "description": "The link of the product’s page in the shop, as you see it in your browser.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Product page",
+                      "es": "Página del producto",
+                      "de": "Produktseite",
+                      "zh-Hans": "商品页面",
+                      "zh-Hant": "商品頁面"
+                    },
+                    "help": {
+                      "en": "The link of the product’s page in the shop, as you see it in your browser.",
+                      "es": "El enlace de la página del producto en la tienda, tal como lo ves en el navegador.",
+                      "de": "Der Link zur Produktseite im Shop, so wie du ihn im Browser siehst.",
+                      "zh-Hans": "商店中商品页面的链接，即浏览器里看到的地址。",
+                      "zh-Hant": "商店中商品頁面的連結，即瀏覽器裡看到的網址。"
+                    },
+                    "placeholder": "https://www.ikea.com/es/es/p/…",
+                    "format": "url"
+                  },
+                  "x-risk": "network",
+                  "type": "string"
+                },
+                "name": {
+                  "title": "Name",
+                  "description": "Empty: the one the page gives.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Name",
+                      "es": "Nombre",
+                      "de": "Name",
+                      "zh-Hans": "名称",
+                      "zh-Hant": "名稱"
+                    },
+                    "help": {
+                      "en": "Empty: the one the page gives.",
+                      "es": "Vacío: el que da la página.",
+                      "de": "Leer: der, den die Seite angibt.",
+                      "zh-Hans": "留空：使用页面上的名称。",
+                      "zh-Hant": "留空：使用頁面上的名稱。"
+                    }
+                  },
+                  "type": "string"
+                },
+                "target": {
+                  "title": "Target price",
+                  "description": "Tell me when it costs this or less. 0 = no target.",
+                  "default": 0,
+                  "x-ui": {
+                    "label": {
+                      "en": "Target price",
+                      "es": "Precio objetivo",
+                      "de": "Zielpreis",
+                      "zh-Hans": "目标价",
+                      "zh-Hant": "目標價"
+                    },
+                    "help": {
+                      "en": "Tell me when it costs this or less. 0 = no target.",
+                      "es": "Avisar cuando cueste esto o menos. 0 = sin objetivo.",
+                      "de": "Melden, wenn es so viel oder weniger kostet. 0 = kein Ziel.",
+                      "zh-Hans": "价格不高于此值时提醒。0 = 不设目标。",
+                      "zh-Hant": "價格不高於此值時提醒。0 = 不設目標。"
+                    }
+                  },
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "title": "Currency",
+                  "description": "The currency of your target. A page that offers several picks this one; one that says none is taken to be in it.",
+                  "default": "auto",
+                  "x-ui": {
+                    "label": {
+                      "en": "Currency",
+                      "es": "Moneda",
+                      "de": "Währung",
+                      "zh-Hans": "货币",
+                      "zh-Hant": "貨幣"
+                    },
+                    "help": {
+                      "en": "The currency of your target. A page that offers several picks this one; one that says none is taken to be in it.",
+                      "es": "La moneda de tu objetivo. Si la página ofrece varias, se elige esta; si no dice ninguna, se entiende que es esta.",
+                      "de": "Die Währung deines Ziels. Bietet die Seite mehrere an, wird diese genommen; nennt sie keine, gilt diese.",
+                      "zh-Hans": "目标价所用货币。页面提供多种货币时选用此货币；页面未注明时按此货币处理。",
+                      "zh-Hant": "目標價所用貨幣。頁面提供多種貨幣時選用此貨幣；頁面未註明時按此貨幣處理。"
+                    },
+                    "labels": {
+                      "auto": {
+                        "en": "The page’s",
+                        "es": "La de la página",
+                        "de": "Die der Seite",
+                        "zh-Hans": "页面所用货币",
+                        "zh-Hant": "頁面所用貨幣"
+                      }
+                    }
+                  },
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "EUR",
+                    "USD",
+                    "GBP",
+                    "CHF",
+                    "SEK",
+                    "NOK",
+                    "DKK",
+                    "PLN",
+                    "CZK",
+                    "JPY",
+                    "CNY",
+                    "TWD",
+                    "HKD"
+                  ]
+                },
+                "variant": {
+                  "title": "Size or variant",
+                  "description": "For a page with sizes or colours at different prices (shoes, clothes): the one you want, as the shop writes it (42, XL). Empty: the cheapest.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Size or variant",
+                      "es": "Talla o variante",
+                      "de": "Größe oder Variante",
+                      "zh-Hans": "尺码或规格",
+                      "zh-Hant": "尺碼或規格"
+                    },
+                    "help": {
+                      "en": "For a page with sizes or colours at different prices (shoes, clothes): the one you want, as the shop writes it (42, XL). Empty: the cheapest.",
+                      "es": "Para una página con tallas o colores a distintos precios (zapatillas, ropa): la que quieres, como la escribe la tienda (42, XL). Vacío: la más barata.",
+                      "de": "Für eine Seite mit Größen oder Farben zu verschiedenen Preisen (Schuhe, Kleidung): die gewünschte, wie der Shop sie schreibt (42, XL). Leer: die günstigste.",
+                      "zh-Hans": "适用于不同尺码或颜色价格不同的页面（鞋、服装）：填写你要的那个，按商店的写法（42、XL）。留空：最便宜的。",
+                      "zh-Hant": "適用於不同尺碼或顏色價格不同的頁面（鞋、服飾）：填寫你要的那個，依商店的寫法（42、XL）。留空：最便宜的。"
+                    },
+                    "advanced": true
+                  },
+                  "type": "string"
+                }
+              }
+            },
+            "maxItems": 30
+          },
+          "checkEveryMs": {
+            "title": "Check each product every",
+            "description": "At least an hour: shops don’t like being asked often, and prices seldom change more than a few times a day.",
+            "default": 21600000,
+            "x-ui": {
+              "label": {
+                "en": "Check each product every",
+                "es": "Comprobar cada producto cada",
+                "de": "Jedes Produkt prüfen alle",
+                "zh-Hans": "每件商品的检查间隔",
+                "zh-Hant": "每件商品的檢查間隔"
+              },
+              "help": {
+                "en": "At least an hour: shops don’t like being asked often, and prices seldom change more than a few times a day.",
+                "es": "Como poco una hora: a las tiendas no les gusta que se les pregunte a menudo, y los precios rara vez cambian más de unas pocas veces al día.",
+                "de": "Mindestens eine Stunde: Shops mögen keine häufigen Abfragen, und Preise ändern sich selten öfter als ein paar Mal am Tag.",
+                "zh-Hans": "至少一小时：商店不喜欢被频繁访问，价格一天内也很少变动几次以上。",
+                "zh-Hant": "至少一小時：商店不喜歡被頻繁存取，價格一天內也很少變動幾次以上。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 3600000
+          },
+          "notifyTarget": {
+            "title": "Tell me when a price reaches its target",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Tell me when a price reaches its target",
+                "es": "Avisar cuando un precio llegue a su objetivo",
+                "de": "Melden, wenn ein Preis sein Ziel erreicht",
+                "zh-Hans": "价格达到目标时提醒",
+                "zh-Hant": "價格達到目標時提醒"
+              }
+            },
+            "type": "boolean"
+          },
+          "notifyDrop": {
+            "title": "Tell me when a price drops at least",
+            "description": "0 = never.",
+            "default": 10,
+            "x-ui": {
+              "label": {
+                "en": "Tell me when a price drops at least",
+                "es": "Avisar cuando un precio baje al menos",
+                "de": "Melden, wenn ein Preis mindestens fällt um",
+                "zh-Hans": "价格降幅达到此值时提醒",
+                "zh-Hant": "價格降幅達到此值時提醒"
+              },
+              "help": {
+                "en": "0 = never.",
+                "es": "0 = nunca.",
+                "de": "0 = nie.",
+                "zh-Hans": "0 = 不提醒。",
+                "zh-Hant": "0 = 不提醒。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "notifyRestock": {
+            "title": "Tell me when one is back in stock",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Tell me when one is back in stock",
+                "es": "Avisar cuando vuelva a haber existencias",
+                "de": "Melden, wenn etwas wieder vorrätig ist",
+                "zh-Hans": "补货时提醒",
+                "zh-Hant": "補貨時提醒"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "type": "prices/check",
+      "name": {
+        "en": "Check prices in the background",
+        "es": "Comprobar precios en segundo plano",
+        "de": "Preise im Hintergrund prüfen",
+        "zh-Hans": "在后台检查价格",
+        "zh-Hant": "在背景檢查價格"
+      },
+      "description": {
+        "en": "Keeps each product’s price history even when no widget shows it: once an hour, reads the pages of the products that are due (at the pace you set for the source, six hours by default), and nothing else. Alerts still come from the source: with a widget, or with its switch to watch for alerts without one.",
+        "es": "Mantiene el historial de precios aunque ningún widget lo muestre: una vez por hora, lee las páginas de los productos a los que les toca (al ritmo que pongas en la fuente, cada seis horas por defecto), y nada más. Los avisos siguen saliendo de la fuente: con un widget, o con su interruptor de vigilar avisos sin widget.",
+        "de": "Führt den Preisverlauf jedes Produkts weiter, auch wenn kein Widget ihn zeigt: einmal pro Stunde liest es die Seiten der fälligen Produkte (im Takt, den du bei der Quelle einstellst, standardmäßig alle sechs Stunden), sonst nichts. Hinweise kommen weiter von der Quelle: mit einem Widget oder mit ihrem Schalter für Hinweise ohne Widget.",
+        "zh-Hans": "即使没有小组件显示，也持续记录每件商品的价格历史：每小时读取一次到期商品的页面（按你在数据源中设置的频率，默认每六小时），不做其他事。提醒仍由数据源发出：需要有小组件，或打开其无小组件时也提醒的开关。",
+        "zh-Hant": "即使沒有小工具顯示，也持續記錄每件商品的價格歷史：每小時讀取一次到期商品的頁面（依你在資料來源中設定的頻率，預設每六小時），不做其他事。提醒仍由資料來源發出：需要有小工具，或開啟其無小工具時也提醒的開關。"
+      },
+      "everyMs": 3600000
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "prices",
+      "name": {
+        "en": "Prices",
+        "es": "Precios",
+        "de": "Preise",
+        "zh-Hans": "价格",
+        "zh-Hant": "價格"
+      },
+      "icon": "tag",
+      "widgets": [
+        "prices/product",
+        "prices/list"
+      ],
+      "layouts": [
+        "wide",
+        "square"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-prices/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-prices#readme"
+  },
+  "resources": {
+    "memoryMb": 40,
+    "cpu": "low",
+    "note": {
+      "en": "About 20 MB painting; a little more while it reads a shop’s page (up to a few MB each, one at a time per shop).",
+      "es": "Unos 20 MB al pintar; algo más mientras lee la página de una tienda (hasta unos pocos MB cada una, de una en una por tienda).",
+      "de": "Etwa 20 MB beim Zeichnen; etwas mehr, während es die Seite eines Shops liest (bis zu ein paar MB, pro Shop eine nach der anderen).",
+      "zh-Hans": "绘制时约 20 MB；读取商店页面时会稍多一些（每页最多几 MB，每家商店一次一页）。",
+      "zh-Hant": "繪製時約 20 MB；讀取商店頁面時會稍多一些（每頁最多幾 MB，每家商店一次一頁）。"
+    }
+  }
+}
