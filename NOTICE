@@ -1,0 +1,23 @@
+kiosko-plugin-prices
+Copyright (c) Loksly. MIT licence (see LICENSE).
+
+It reads the product pages whose addresses its user pastes, with Node's own
+modules, and takes the price from what the shop publishes there for programs
+(schema.org data: JSON-LD, microdata, OpenGraph product tags). It contains no
+code of any shop or price service.
+
+The test fixtures:
+- src/fixtures/*.html: fragments of public product pages of nine Spanish shops
+  (MediaMarkt, IKEA, Leroy Merlin, Zalando, PcComponentes, Decathlon, El Corte
+  Inglés, Fnac, Amazon.es), recorded on 2026-12-04 by
+  scripts/capture-fixtures.ts with one request to each: only the title, the
+  canonical link, the JSON-LD blocks (without reviews), the meta tags and the
+  microdata tags the price reader looks at, or the page a shop answered
+  instead. No cookies, headers or session data. The product names, prices and
+  pictures' addresses in them are the shops'; they are there so the parser is
+  tested on what shops really publish.
+- The made-up pages in src/parse.test.ts and the sample products of
+  src/demo.ts (shops at `.example` addresses) are invented.
+
+Shop names in the README and the tests say which shops were tried; the plugin
+is not related to any of them.
