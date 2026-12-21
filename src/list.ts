@@ -7,7 +7,7 @@
  */
 import { defineWidget, drawEmpty, drawMore, listLayout, listOptions, matchFilter, t, type Graphics } from '@kiosko/sdk';
 import { demoData } from './demo.ts';
-import { arrow, changeColor, clamp, fitName, lowText, message, missingText, pctText, priceText, pricesOf, problemText, restockedLately, SOURCE, T, tick, toGoText, widthOf, type Box, type Ctx } from './draw.ts';
+import { arrow, changeColor, clamp, clipped, fitName, lowText, message, missingText, pctText, priceText, pricesOf, problemText, restockedLately, SOURCE, T, tick, toGoText, widthOf, type Box, type Ctx } from './draw.ts';
 import { DAY } from './history.ts';
 import { L } from './i18n.ts';
 import { needsYou } from './product.ts';
@@ -181,8 +181,12 @@ export const list = defineWidget<typeof listOpts, undefined>({
     // Not so big on a narrow tile that the name has no room beside the figures.
     const textSize = clamp(Math.min(plan.textSize, ctx.box.w / 13), 11, 30);
     const detailSize = clamp(plan.detailSize, 11, 22);
-    plan.rows.forEach((row, i) => paintRow(g, c, items[i]!, row, plan.layout, textSize, detailSize));
-    drawMore(g, ctx, plan, {});
+    // Inside the tile only: names start at its very edge, and a letter like the "T" of
+    // DejaVu Sans reaches a pixel to the left of where it is drawn.
+    clipped(g, ctx.box, () => {
+      plan.rows.forEach((row, i) => paintRow(g, c, items[i]!, row, plan.layout, textSize, detailSize));
+      drawMore(g, ctx, plan, {});
+    });
   },
   urgent: ({ sources, options, now }) => itemsOf(pricesOf(sources), options as Opts, now).some(needsYou),
   idle: ({ sources, options, now }) => {

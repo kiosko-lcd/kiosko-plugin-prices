@@ -59,7 +59,8 @@ test('the product: its whole price, its move, what it was, and its target reache
   const es = renderWidget(product, { size: { w: 480, h: 240 }, locale: 'es', now: NOW, sources: sources('es') });
   assert.ok(es.texts.some((t) => /279,00\s€/.test(t)), es.texts.join(' | '));
   assert.ok(es.texts.includes('A tu precio'));
-  const wide = renderWidget(product, { size: { w: 900, h: 220 }, locale: 'en', now: NOW, sources: sources() });
+  // A tile wide enough for the whole change line beside the chart (on 900 px the last piece gives way).
+  const wide = renderWidget(product, { size: { w: 1280, h: 220 }, locale: 'en', now: NOW, sources: sources() });
   assert.ok(wide.texts.some((t) => t.includes('lowest in 90 days')), wide.texts.join(' | '));
   assert.ok(wide.texts.some((t) => t.includes('In stock')), wide.texts.join(' | '));
 });
@@ -83,7 +84,8 @@ test('the product: a shop that blocks reads says so, in words', () => {
     options: { product: tv, days: 90, showChart: true },
     sources: sources('es', (d) => (d.items[5]!.problem = { code: 'no-price', status: 200, at: NOW })),
   });
-  assert.ok(noPrice.texts.some((t) => /Esta tienda no publica el precio en un formato legible/.test(t)), noPrice.texts.join(' | '));
+  // The message wraps where the panel's font says: read it whole.
+  assert.match(noPrice.texts.join(' '), /Esta tienda no publica el precio en un formato legible/);
 });
 
 test('the product: before anything is set up, and a product no longer in the list', () => {
