@@ -179,8 +179,9 @@ export const list = defineWidget<typeof listOpts, undefined>({
       auto: (box, n) => (box.h / n >= 60 && box.w >= 260 && box.w < box.h * 3.2 ? 'detailed' : 'one-line'),
     });
     // Not so big on a narrow tile that the name has no room beside the figures.
-    const textSize = clamp(Math.min(plan.textSize, ctx.box.w / 13), 11, 30);
-    const detailSize = clamp(plan.detailSize, 11, 22);
+    // 30 px in a tile of a panel; in a big one the rows grow, and the text with them.
+    const textSize = clamp(Math.min(plan.textSize, ctx.box.w / 13), 11, Math.max(30, plan.textSize * 0.85));
+    const detailSize = clamp(plan.detailSize, 11, Math.max(22, plan.detailSize * 0.85));
     // Inside the tile only: names start at its very edge, and a letter like the "T" of
     // DejaVu Sans reaches a pixel to the left of where it is drawn.
     clipped(g, ctx.box, () => {
