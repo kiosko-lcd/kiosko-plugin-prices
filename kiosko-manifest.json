@@ -9,7 +9,7 @@
     "zh-Hans": "价格",
     "zh-Hant": "價格"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "A watch on products in online shops: paste a product’s link and see its price, how it moved, its lowest in 30 and 90 days and a chart of its history, and be told when it reaches your target, drops sharply or is back in stock. Read a few times a day from the price the shop publishes in its page’s structured data (schema.org); a shop that blocks programs is said to, never got round.",
     "es": "Vigila productos de tiendas online: pega el enlace de un producto y verás su precio, cómo se ha movido, su mínimo de 30 y 90 días y una gráfica de su historial, con avisos cuando llegue a tu precio objetivo, baje mucho o vuelva a haber existencias. Se lee unas pocas veces al día del precio que la tienda publica en los datos estructurados de su página (schema.org); si una tienda bloquea los programas, se dice, nunca se esquiva.",
