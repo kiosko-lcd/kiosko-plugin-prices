@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-prices",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A watch on the prices of products in online shops: paste a product's link and the panel shows its price, how it moved, its lowest in 30 and 90 days and a chart of its history, and tells you when it falls to your target, drops sharply or is back in stock. Read a few times a day from the price the shop publishes in its page's structured data (schema.org), politely and never past a shop's protections.",
   "type": "module",
   "license": "MIT",
